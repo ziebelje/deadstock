@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Broadman — Dead Stock Guitars</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a18;
+      --warm: #f5f0e8;
+      --cream: #faf8f3;
+      --rust: #9b3a1e;
+      --rust-light: #b84d2a;
+      --gray: #6b6560;
+      --light-gray: #e8e3da;
+      --border: #d4cec4;
+      --font-serif: 'Georgia', 'Times New Roman', serif;
+      --font-sans: 'Helvetica Neue', 'Arial', sans-serif;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--ink);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--warm);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #c8c0b4;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--warm); }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      padding: 12px 40px;
+      font-size: 12px;
+      color: var(--gray);
+      border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb a { color: var(--gray); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--rust); }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* MAIN LAYOUT */
+    .product-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 40px 80px;
+    }
+
+    .product-top {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* GALLERY */
+    .gallery-main {
+      background: #f0ebe0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
+    }
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 20px;
+    }
+    .gallery-placeholder {
+      text-align: center;
+      color: var(--gray);
+    }
+    .gallery-placeholder .icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+    .gallery-placeholder p { font-size: 13px; }
+    .zoom-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      font-size: 11px;
+      color: var(--gray);
+      background: rgba(255,255,255,0.8);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .thumb {
+      width: 68px;
+      height: 68px;
+      background: #ede8de;
+      border: 2px solid transparent;
+      border-radius: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--gray);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .thumb.active { border-color: var(--rust); }
+    .thumb:hover { border-color: var(--rust-light); }
+
+    .serial-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--gray);
+      font-style: italic;
+    }
+    .serial-note strong { color: var(--ink); font-style: normal; }
+
+    /* PRODUCT INFO */
+    .product-info {}
+
+    .product-badge {
+      display: inline-block;
+      background: var(--rust);
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+
+    .product-title {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: normal;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .product-subtitle {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+    .price {
+      font-size: 30px;
+      font-weight: 700;
+      font-family: var(--font-serif);
+      color: var(--ink);
+    }
+    .price-sub {
+      font-size: 13px;
+      color: var(--gray);
+    }
+    .financing-note {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 22px;
+    }
+    .financing-note a {
+      color: var(--rust);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #3a7a3a;
+      margin-bottom: 24px;
+    }
+    .availability-dot {
+      width: 8px; height: 8px;
+      background: #3a7a3a;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* OPTIONS */
+    .option-group {
+      margin-bottom: 20px;
+    }
+    .option-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .option-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .option-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 7px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 2px;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .option-btn:hover { border-color: var(--rust-light); color: var(--rust-light); }
+    .option-btn.selected { border-color: var(--rust); background: var(--rust); color: #fff; }
+    .option-btn.unavailable { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+
+    /* CTA */
+    .cta-group { margin-top: 8px; }
+    .btn-primary {
+      width: 100%;
+      background: var(--rust);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.15s;
+      margin-bottom: 10px;
+    }
+    .btn-primary:hover { background: var(--rust-light); }
+    .btn-secondary {
+      width: 100%;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 14px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: border-color 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--ink); }
+
+    /* BUILDER CTA */
+    .builder-cta {
+      margin-top: 24px;
+      padding: 18px;
+      background: var(--warm);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .builder-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--light-gray);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      overflow: hidden;
+    }
+    .builder-cta-text {}
+    .builder-cta-text strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    .builder-cta-text p {
+      font-size: 12px;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+    .builder-cta-text a {
+      font-size: 12px;
+      color: var(--rust);
+      text-decoration: underline;
+    }
+
+    /* SHIPPING / TRUST BADGES */
+    .trust-row {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--gray);
+    }
+    .trust-icon { font-size: 16px; }
+
+    /* DIVIDER */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 36px;
+      gap: 0;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 12px 24px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      color: var(--rust);
+      border-bottom-color: var(--rust);
+    }
+    .tab-btn:hover { color: var(--ink); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* OVERVIEW */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .overview-text h2 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: normal;
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+    .overview-text p {
+      color: #3a3530;
+      margin-bottom: 16px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .overview-text blockquote {
+      border-left: 3px solid var(--rust);
+      padding-left: 16px;
+      margin: 24px 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    .overview-img-placeholder {
+      background: var(--light-gray);
+      border-radius: 2px;
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--warm);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 2px;
+    }
+    .feature-card h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--rust);
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: #3a3530;
+      line-height: 1.6;
+    }
+
+    /* SPECS */
+    .spec-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--rust);
+      margin-bottom: 10px;
+      margin-top: 28px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-section-title:first-child { margin-top: 0; }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .spec-table tr:nth-child(even) td { background: var(--warm); }
+    .spec-table td {
+      padding: 9px 12px;
+      vertical-align: top;
+    }
+    .spec-table td:first-child {
+      width: 42%;
+      color: var(--gray);
+      font-size: 13px;
+    }
+    .spec-table td:last-child {
+      font-weight: 500;
+    }
+    .spec-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--gray);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* INSPECTION */
+    .inspection-card {
+      background: var(--warm);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 32px;
+      max-width: 680px;
+    }
+    .inspection-card h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+    .inspection-card .signed-by {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .inspection-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+    }
+    .inspection-list li {
+      font-size: 13px;
+      color: #3a3530;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .inspection-list li::before {
+      content: "✓";
+      color: #3a7a3a;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .inspection-promise {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      font-style: italic;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    .builder-sig {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    /* REVIEWS */
+    .reviews-summary {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rating-big {
+      text-align: center;
+    }
+    .rating-num {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .stars { color: var(--rust); font-size: 20px; }
+    .rating-count { font-size: 12px; color: var(--gray); margin-top: 4px; }
+    .review-card {
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+      background: #fff;
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .reviewer-name { font-weight: 600; font-size: 14px; }
+    .review-date { font-size: 12px; color: var(--gray); }
+    .review-stars { color: var(--rust); font-size: 14px; margin-bottom: 6px; }
+    .review-title { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+    .review-body { font-size: 14px; color: #3a3530; line-height: 1.6; }
+    .review-verified { font-size: 11px; color: #3a7a3a; margin-top: 8px; }
+
+    /* VIDEO */
+    .video-placeholder {
+      background: #1a1a18;
+      border-radius: 2px;
+      aspect-ratio: 16/9;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .play-btn {
+      width: 64px; height: 64px;
+      background: var(--rust);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .play-btn::after {
+      content: '';
+      border-left: 22px solid #fff;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      margin-left: 4px;
+    }
+    .video-caption {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: #8a8278;
+      padding: 32px 40px;
+      font-size: 12px;
+      text-align: center;
+      margin-top: 80px;
+    }
+    footer .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--warm);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    /* RESPONSIVE HELPERS */
+    @media (max-width: 900px) {
+      .product-top { grid-template-columns: 1fr; }
+      .overview-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .inspection-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Dead Stock Guitars</a>
+  <ul class="nav-links">
+    <li><a href="#">Guitars</a></li>
+    <li><a href="#">The Build</a></li>
+    <li><a href="#">Custom Order</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="#">Home</a><span>›</span>
+  <a href="#">Guitars</a><span>›</span>
+  The Broadman
+</div>
+
+<!-- PRODUCT -->
+<div class="product-wrapper">
+  <div class="product-top">
+
+    <!-- GALLERY -->
+    <div>
+      <div class="gallery-main">
+        <div class="gallery-placeholder">
+          <div class="icon">🎸</div>
+          <p>Serial #DSG-047<br><small>Individual photography — you see the exact guitar you're buying</small></p>
+        </div>
+        <div class="zoom-hint">Click to zoom</div>
+      </div>
+      <div class="gallery-thumbs">
+        <div class="thumb active">Full<br>Front</div>
+        <div class="thumb">Full<br>Back</div>
+        <div class="thumb">Head-<br>stock</div>
+        <div class="thumb">Fret-<br>board</div>
+        <div class="thumb">Body<br>Detail</div>
+        <div class="thumb">Hard-<br>ware</div>
+        <div class="thumb">Grain<br>Top</div>
+        <div class="thumb">Case</div>
+      </div>
+      <p class="serial-note">These photos show <strong>Serial #DSG-047</strong> — the exact guitar you'll receive. We don't photograph a "representative" guitar. This piece of wood is yours.</p>
+    </div>
+
+    <!-- INFO -->
+    <div class="product-info">
+      <span class="product-badge">In Stock — Ships in 3–5 Days</span>
+
+      <h1 class="product-title">The Broadman</h1>
+      <p class="product-subtitle">Aged Nitro Finish · Hand-Wound Pickups · USA Made</p>
+
+      <div class="price-row">
+        <span class="price">$4,999</span>
+      </div>
+      <p class="financing-note">or <strong>$139/mo</strong> with Affirm — <a>see financing options</a></p>
+
+      <div class="availability">
+        <div class="availability-dot"></div>
+        1 available at this configuration
+      </div>
+
+      <div class="option-group">
+        <span class="option-label">Top Wood</span>
+        <div class="option-buttons">
+          <button class="option-btn selected">Figured Maple</button>
+          <button class="option-btn">Mahogany</button>
+          <button class="option-btn unavailable">Koa (sold out)</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <span class="option-label">Finish</span>
+        <div class="option-buttons">
+          <button class="option-btn selected">Tobacco Burst</button>
+          <button class="option-btn">Cherry Sunburst</button>
+          <button class="option-btn">Vintage Blonde</button>
+          <button class="option-btn">TV Yellow</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <span class="option-label">Pickup Configuration</span>
+        <div class="option-buttons">
+          <button class="option-btn selected">H/H (Standard)</button>
+          <button class="option-btn">H/S/H</button>
+          <button class="option-btn">P90 / P90</button>
+        </div>
+      </div>
+
+      <div class="cta-group">
+        <button class="btn-primary">Add to Cart — $4,999</button>
+        <button class="btn-secondary">Add to Wishlist</button>
+      </div>
+
+      <div class="builder-cta">
+        <div class="builder-avatar">👤</div>
+        <div class="builder-cta-text">
+          <strong>Questions before you buy?</strong>
+          <p>Talk to the person who built it. Every guitar we sell, we're happy to walk you through personally — tone questions, playability, modifications, whatever you need.</p>
+          <a href="#">Call or text us · (317) 555-0192</a>&emsp;
+          <a href="#">Book a 15-min call</a>
+        </div>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-item"><span class="trust-icon">📦</span> Free insured shipping · Packed by us, not a warehouse</div>
+        <div class="trust-item"><span class="trust-icon">🔍</span> Dead Stock Build Certification included</div>
+        <div class="trust-item"><span class="trust-icon">↩️</span> 48-hour approval window — play it first</div>
+        <div class="trust-item"><span class="trust-icon">🇺🇸</span> Built in Indiana, USA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <hr class="section-divider" />
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('overview', this)">Overview</button>
+    <button class="tab-btn" onclick="switchTab('specs', this)">Full Specs</button>
+    <button class="tab-btn" onclick="switchTab('inspection', this)">Build Certification</button>
+    <button class="tab-btn" onclick="switchTab('demo', this)">Hear It</button>
+    <button class="tab-btn" onclick="switchTab('reviews', this)">Reviews (14)</button>
+  </div>
+
+  <!-- OVERVIEW TAB -->
+  <div id="tab-overview" class="tab-content active">
+    <div class="overview-grid">
+      <div class="overview-text">
+        <h2>Built for the player who knows what they're looking for.</h2>
+        <p>The Broadman started as a simple question: what would a working musician actually want from a US-made single-cut? Not a museum piece. Not a vintage replica with all the problems of the original. Something that sounds like it's been played in — because it has been thought through, down to the last detail — but built to actually use.</p>
+        <p>The body is a single piece of mahogany, back-routed so there's nothing between your hand and the wood. The figured maple top isn't there for looks alone; it tightens the high-mids in a way a solid mahogany top doesn't. We cut it thicker than most — 5/8" — because we think it matters.</p>
+        <blockquote>"We wind every pickup by hand, one coil at a time. Scatter winding isn't romantic — it's just warmer in the mids, and we're not interested in arguing about it."</blockquote>
+        <p>The pickups are our own design, handwound here in Indiana with Alnico II magnets in the neck and Alnico V in the bridge. They're not spec'd to sound like someone else's guitar. They're spec'd to sound like <em>this</em> guitar — the resonance of this body, this top, these woods.</p>
+        <p>The neck is a compound radius — 9.5" at the nut to 14" at the last fret — because chord playing and lead playing aren't the same physical motion, and your neck shouldn't pretend they are. Medium-jumbo stainless steel frets. We use stainless because we're tired of frets that wear out.</p>
+        <p>Every Broadman gets a full setup before it leaves — action, intonation, truss rod, nut slots — and ships with a custom Dead Stock hardshell case.</p>
+      </div>
+      <div class="overview-img-placeholder">
+        <div>
+          <div style="font-size:40px; margin-bottom:10px; opacity:0.3">📷</div>
+          <p>Builder at work /<br>workshop detail photo</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" style="margin: 36px 0 28px" />
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <h4>Mahogany Body · Figured Maple Top</h4>
+        <p>Single-piece mahogany back, bookmatched figured maple top at 5/8". The combination gives you warmth with definition — mahogany's midrange character without losing top-end clarity. The figuring in this top is exceptional; you'll see it in the photos.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Hand-Wound Pickups</h4>
+        <p>Both pickups wound in-house, scatter-wound by hand. Alnico II neck for warm, compressed cleans and singing leads. Alnico V bridge for clarity, bite, and presence under gain. Wax-potted against microphonic feedback. No covers — just coil, bobbin, and pole piece.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Compound Radius Neck · Stainless Frets</h4>
+        <p>9.5" at the nut, flattening to 14" at the 22nd fret. Chord positions feel natural; lead work doesn't fret out. Stainless medium-jumbo frets take more work to install but they're the last frets this guitar will ever need.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Aged Nitrocellulose Finish</h4>
+        <p>Applied in thin coats, hand-rubbed between each one, and lightly aged — not artificially distressed, just settled. Nitro breathes with the wood and continues to cure over time. The guitar will look better in five years than it does today.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Wiring & Electronics</h4>
+        <p>CTS 550k pots with .022µF Vitamin T capacitors on the tone controls. 3-way toggle. Independent volume and tone for each pickup. Wired for brightness and responsiveness to your picking attack — the controls actually do something.</p>
+      </div>
+      <div class="feature-card">
+        <h4>TonePros Locking Bridge & Tailpiece</h4>
+        <p>We use TonePros because the locking studs make a real difference in sustain and tuning stability. The tune-o-matic saddles are individually intonated at setup. The hardware won't rattle loose. It's not glamorous, it's just right.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPECS TAB -->
+  <div id="tab-specs" class="tab-content">
+    <div style="max-width: 700px;">
+
+      <p class="spec-section-title">Body</p>
+      <table class="spec-table">
+        <tr><td>Body Material</td><td>Single-piece Mahogany</td></tr>
+        <tr><td>Top Material</td><td>Bookmatched Figured Maple (AAA grade)</td></tr>
+        <tr><td>Top Thickness</td><td>5/8" (15.9mm)</td></tr>
+        <tr><td>Body Depth</td><td>1.75" (44.5mm)</td></tr>
+        <tr><td>Body Shape</td><td>Single-cutaway, beveled forearm contour</td></tr>
+        <tr><td>Binding</td><td>Multi-ply cream ivoroid</td></tr>
+        <tr><td>Routing</td><td>Back-routed, no pickguard</td></tr>
+        <tr><td>Weight (this unit)</td><td>8 lbs 4 oz (Serial #DSG-047)</td></tr>
+      </table>
+
+      <p class="spec-section-title">Neck</p>
+      <table class="spec-table">
+        <tr><td>Neck Material</td><td>Mahogany (quartersawn)</td></tr>
+        <tr><td>Neck Profile</td><td>Modified C — full in the palm, not chunky</td></tr>
+        <tr><td>Neck Width at Nut</td><td>1.695" (43.0mm)</td></tr>
+        <tr><td>Neck Width at 12th Fret</td><td>2.125" (54.0mm)</td></tr>
+        <tr><td>Neck Thickness at 1st Fret</td><td>.830" (21.1mm)</td></tr>
+        <tr><td>Neck Thickness at 12th Fret</td><td>.910" (23.1mm)</td></tr>
+        <tr><td>Scale Length</td><td>24.75" (628.65mm)</td></tr>
+        <tr><td>Fingerboard Material</td><td>Indian Rosewood</td></tr>
+        <tr><td>Fingerboard Radius</td><td>Compound: 9.5" (nut) – 14" (22nd fret)</td></tr>
+        <tr><td>Number of Frets</td><td>22</td></tr>
+        <tr><td>Fret Size</td><td>Medium-jumbo stainless steel (.103" x .047")</td></tr>
+        <tr><td>Nut Material</td><td>Bone (hand-cut)</td></tr>
+        <tr><td>Nut Width</td><td>1.695" (43.0mm)</td></tr>
+        <tr><td>Truss Rod</td><td>Dual-action, accessible at headstock</td></tr>
+        <tr><td>Inlay</td><td>Pearloid trapezoid</td></tr>
+        <tr><td>Neck Binding</td><td>Cream ivoroid, rolled edge</td></tr>
+        <tr><td>Neck Finish</td><td>Thin nitrocellulose, hand-rubbed satin</td></tr>
+        <tr><td>Neck Joint</td><td>Glued-in (hide glue), long-tenon</td></tr>
+      </table>
+
+      <p class="spec-section-title">Headstock</p>
+      <table class="spec-table">
+        <tr><td>Headstock Shape</td><td>Dead Stock standard — asymmetric 3+3</td></tr>
+        <tr><td>Tuning Machines</td><td>Grover Rotomatic 18:1 locking, nickel</td></tr>
+        <tr><td>Headstock Binding</td><td>Single-ply cream</td></tr>
+        <tr><td>Truss Rod Cover</td><td>Cream plastic, 2-screw</td></tr>
+      </table>
+
+      <p class="spec-section-title">Pickups & Electronics</p>
+      <table class="spec-table">
+        <tr><td>Neck Pickup</td><td>Dead Stock DSG-N · Hand-wound humbucker · Alnico II · ~7.8kΩ DC resistance · Wax-potted</td></tr>
+        <tr><td>Bridge Pickup</td><td>Dead Stock DSG-B · Hand-wound humbucker · Alnico V · ~8.6kΩ DC resistance · Wax-potted</td></tr>
+        <tr><td>Pickup Selector</td><td>3-way toggle (neck / both / bridge)</td></tr>
+        <tr><td>Volume Controls</td><td>CTS 550k ohm audio taper (2 × independent)</td></tr>
+        <tr><td>Tone Controls</td><td>CTS 550k ohm audio taper (2 × independent)</td></tr>
+        <tr><td>Capacitors</td><td>Vitamin T .022µF (Sprague-style)</td></tr>
+        <tr><td>Output Jack</td><td>Switchcraft 1/4", side-mounted</td></tr>
+        <tr><td>Wiring</td><td>Vintage-style with independent volume bleeds</td></tr>
+      </table>
+
+      <p class="spec-section-title">Hardware & Bridge</p>
+      <table class="spec-table">
+        <tr><td>Bridge</td><td>TonePros AVR2 Tune-o-matic, nickel, locking</td></tr>
+        <tr><td>Tailpiece</td><td>TonePros TP6 Stop tailpiece, nickel, locking</td></tr>
+        <tr><td>Hardware Finish</td><td>Nickel</td></tr>
+        <tr><td>Strap Buttons</td><td>Schaller S-Lock security strap buttons, included</td></tr>
+      </table>
+
+      <p class="spec-section-title">Finish & Construction</p>
+      <table class="spec-table">
+        <tr><td>Body Finish</td><td>Aged nitrocellulose lacquer (Tobacco Burst, this unit)</td></tr>
+        <tr><td>Finish Application</td><td>Hand-applied, multiple thin coats, hand-rubbed</td></tr>
+        <tr><td>Finish Aging</td><td>Light checking and settling — not distressed, just broken in</td></tr>
+        <tr><td>Country of Origin</td><td>USA (built in Indiana)</td></tr>
+      </table>
+
+      <p class="spec-section-title">What's Included</p>
+      <table class="spec-table">
+        <tr><td>Case</td><td>Dead Stock custom hardshell case (black tolex, red plush interior)</td></tr>
+        <tr><td>Documentation</td><td>Dead Stock Build Certification card (hand-signed), spec sheet, care guide</td></tr>
+        <tr><td>Tools</td><td>Truss rod wrench, allen keys for bridge saddles</td></tr>
+        <tr><td>Extras</td><td>Extra set of strings (D'Addario EXL110), Schaller strap locks</td></tr>
+      </table>
+
+      <p class="spec-note">Specs reflect Serial #DSG-047 as built and measured. Individual unit weight, resonance, and grain character will vary from guitar to guitar — that's the point. If you want to know something specific about this guitar that isn't here, call or text us.</p>
+    </div>
+  </div>
+
+  <!-- INSPECTION TAB -->
+  <div id="tab-inspection" class="tab-content">
+    <div class="inspection-card">
+      <h3>Dead Stock Build Certification</h3>
+      <p class="signed-by">Every guitar ships with this checklist completed and signed. Serial #DSG-047 was certified by the builder on April 28, 2026.</p>
+
+      <ul class="inspection-list">
+        <li>Truss rod adjusted, neck relief set to .008"</li>
+        <li>Nut slots cut to gauge (10–46 default)</li>
+        <li>Action set: 4/64" bass, 3/64" treble (12th fret)</li>
+        <li>All 22 frets leveled, crowned, and polished</li>
+        <li>Intonation set at all 6 saddles, verified with tuner</li>
+        <li>All fret ends beveled and smooth — no sharp ends</li>
+        <li>Neck pocket fit checked — no gaps, no rattle</li>
+        <li>Bridge and tailpiece lock studs verified and torqued</li>
+        <li>All tuner buttons tight, 18:1 action verified</li>
+        <li>Both pickups height-set and phase-verified</li>
+        <li>All pots tested — no scratching, no drop-outs</li>
+        <li>3-way toggle tested at all positions</li>
+        <li>Output jack seated, no intermittent signal</li>
+        <li>All solder joints inspected — no cold joints</li>
+        <li>Electronics cavity shielded, checked for hum</li>
+        <li>Body finish inspected — no fisheyes, no lifting</li>
+        <li>Binding clean — no gaps, edges smooth</li>
+        <li>Neck finish checked — no checking at heel</li>
+        <li>Headstock logo seated and lacquered over</li>
+        <li>Strap buttons seated, Schaller locks functional</li>
+        <li>Played in for 30 minutes — no dead spots, no buzz</li>
+        <li>Tuning stability verified — holds pitch under bend</li>
+        <li>Weight logged: 8 lbs 4 oz (Serial #DSG-047)</li>
+        <li>Packed in hardshell case — fits snug, no movement</li>
+      </ul>
+
+      <p class="inspection-promise">
+        "I set up every guitar the way I'd want to receive one. If something isn't right when it arrives, that's on me — call us within 48 hours and we'll make it right. No forms, no runaround."
+      </p>
+      <div class="builder-sig">— [Builder Name]</div>
+    </div>
+  </div>
+
+  <!-- DEMO TAB -->
+  <div id="tab-demo" class="tab-content">
+    <div class="video-placeholder">
+      <div class="play-btn"></div>
+    </div>
+    <p class="video-caption">The Broadman, Serial #DSG-047 — Tobacco Burst, H/H configuration. Played clean and with light drive to demonstrate all three pickup positions. No EQ, no reverb.</p>
+
+    <hr class="section-divider" style="margin: 32px 0" />
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 760px;">
+      <div>
+        <div class="video-placeholder" style="max-width: 100%">
+          <div class="play-btn"></div>
+        </div>
+        <p class="video-caption">Bridge pickup clean — Tele-style snap and definition</p>
+      </div>
+      <div>
+        <div class="video-placeholder" style="max-width: 100%">
+          <div class="play-btn"></div>
+        </div>
+        <p class="video-caption">Neck pickup driven — Les Paul-style warm leads</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS TAB -->
+  <div id="tab-reviews" class="tab-content">
+    <div class="reviews-summary">
+      <div class="rating-big">
+        <div class="rating-num">4.9</div>
+        <div class="stars">★★★★★</div>
+        <div class="rating-count">14 reviews</div>
+      </div>
+      <div style="flex: 1; max-width: 340px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px;">
+          <span style="width: 30px; color: var(--gray);">5 ★</span>
+          <div style="flex: 1; background: var(--light-gray); height: 8px; border-radius: 4px;">
+            <div style="width: 92%; background: var(--rust); height: 100%; border-radius: 4px;"></div>
+          </div>
+          <span style="width: 20px; color: var(--gray); text-align: right;">13</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px;">
+          <span style="width: 30px; color: var(--gray);">4 ★</span>
+          <div style="flex: 1; background: var(--light-gray); height: 8px; border-radius: 4px;">
+            <div style="width: 7%; background: var(--rust); height: 100%; border-radius: 4px;"></div>
+          </div>
+          <span style="width: 20px; color: var(--gray); text-align: right;">1</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+          <span style="width: 30px; color: var(--gray);">3 ★</span>
+          <div style="flex: 1; background: var(--light-gray); height: 8px; border-radius: 4px;">
+            <div style="width: 0%; background: var(--rust); height: 100%; border-radius: 4px;"></div>
+          </div>
+          <span style="width: 20px; color: var(--gray); text-align: right;">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">Marcus T.</span>
+        <span class="review-date">March 14, 2026</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-title">I've played a lot of guitars. This is the one.</div>
+      <p class="review-body">I've owned two R9s, a '59 Conversion, and a Heritage H-150 Custom. This guitar is in that conversation. The neck pickup sounds like someone finally listened when players said "warm but not muddy." The figured maple on mine has the most movement I've ever seen on an instrument at this price. It arrived set up perfectly — action, intonation, even the nut slots were exactly right. Not "pretty good." Actually right.</p>
+      <div class="review-verified">✓ Verified Purchase · Dead Stock Broadman #DSG-031</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">Jennifer K.</span>
+        <span class="review-date">February 2, 2026</span>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-title">The pickup winding comment on the site is not marketing copy</div>
+      <p class="review-body">I was skeptical about the "scatter-wound" language because every pickup manufacturer says that. These sound different. I plugged it in with no amp tweaking — straight into my Deluxe Reverb where I've been playing the same guitar for ten years — and immediately heard something I hadn't from that amp before. The mid-range clarity on the bridge pickup with the tone backed off about 20% is exceptional. Also: the photos on the site showed me exactly what I was getting. The actual grain matched the photos perfectly. That matters.</p>
+      <div class="review-verified">✓ Verified Purchase · Dead Stock Broadman #DSG-039</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">David R.</span>
+        <span class="review-date">January 18, 2026</span>
+      </div>
+      <div class="review-stars">★★★★☆</div>
+      <div class="review-title">Nearly perfect — minor finish issue handled immediately</div>
+      <p class="review-body">The guitar itself is outstanding. The neck feel especially — I have large hands and the Modified C profile is the first neck that actually fits me in years. Had a small spot on the back where the finish looked thin under certain light. Called the number on the website, talked to the person who built my guitar within the hour, and had a repair kit shipped same day. That's how you handle it. Four stars only because the issue was there; five stars for how it was resolved.</p>
+      <div class="review-verified">✓ Verified Purchase · Dead Stock Broadman #DSG-022</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dead Stock Guitars</div>
+  <p>Built by hand in Indiana · Every guitar is a one-of-one · (317) 555-0192 · hello@deadstockguitars.com</p>
+</footer>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
